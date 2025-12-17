@@ -2,157 +2,48 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Space Meteor*</title>
-  <style>
-    body {
-      background-image: url("space.jpg");
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: white;
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding-top: 80px; /* espace pour la barre de navigation */
-    }
-
-    /* ===== BARRE DE NAVIGATION ===== */
-    .navbar {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background-color: rgba(0, 0, 0, 0.85);
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      padding: 15px;
-      z-index: 1000;
-    }
-
-    .navbar a {
-      color: white;
-      text-decoration: none;
-      font-size: 1.2em;
-      font-weight: bold;
-      padding: 8px 15px;
-      border-radius: 5px;
-      transition: background-color 0.3s;
-    }
-
-    .navbar a:hover {
-      background-color: #1FFFFF;
-      color: black;
-    }
-
-    /* ===== CONTENU ===== */
-    .content-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 40px 20px;
-    }
-
-    h1 {
-      animation: apparition 1.5s ease;
-      font-size: 36px;
-      padding: 20px;
-      border: 5px solid white;
-      border-radius: 10px;
-      background-color: rgba(0, 0, 0, 0.6);
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
-      margin-bottom: 30px;
-    }
-
-    .content {
-      max-width: 1000px;
-      margin: 20px;
-      padding: 20px;
-      background-color: rgba(0, 0, 0, 0.6);
-      border-radius: 10px;
-      text-align: justify;
-      text-align-last: center;
-    }
-
-    p {
-      font-size: 1.1em;
-      line-height: 1.6;
-    }
-
-    .action-button {
-      display: inline-block;
-      padding: 15px 30px;
-      font-size: 1.5em;
-      font-weight: bold;
-      color: black;
-      background-color: white;
-      text-decoration: none;
-      border-radius: 5px;
-      margin-top: 20px;
-      transition: background-color 0.3s, transform 0.1s;
-      box-shadow: 0 0 15px rgba(0, 240, 255, 0.8);
-    }
-
-    .action-button:hover {
-      background-color: #1FFFFF;
-      transform: scale(1.05);
-    }
-
-    /* ===== IMAGES ===== */
-    .images {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 40px;
-    }
-
-    .images img {
-      width: 450px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
-    }
-    @media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;  /* la barre de nav devient verticale */
-  }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== NAVIGATION ===== -->
+  <!-- Navigation -->
   <div class="navbar">
     <a href="#accueil">Accueil</a>
     <a href="#jeu">Le jeu</a>
     <a href="#images">Images</a>
     <a href="#telecharger">Télécharger</a>
-    <a href="apropos.html">À propos du projet</a>
-    <a href="soutien.html">Soutenir le projet</a>
+    <a href="apropos.html">À propos</a>
+    <a href="soutien.html">Soutenir</a>
   </div>
 
-  <!-- ===== ACCUEIL ===== -->
+  <!-- Accueil -->
   <div id="accueil" class="content-wrapper">
     <h1>☄️ SPACE METEOR ☄️</h1>
   </div>
 
-  <!-- ===== DESCRIPTION DU JEU ===== -->
+  <!-- Description du jeu -->
   <div id="jeu" class="content-wrapper">
     <div class="content">
       <p>
-        Êtes-vous prêt à devenir le dernier rempart de l'humanité ? 🚀 Montez à bord de votre vaisseau et préparez-vous à une survie acharnée dans Space Meteor !
+        Êtes-vous prêt à devenir le dernier rempart de l'humanité ? 🚀 Montez à bord de votre vaisseau et préparez-vous à une survie acharnée dans <strong>Space Meteor</strong> !
         <br><br>
-        <strong>Action Non-Stop 💥</strong> : Des vagues incessantes d’astéroïdes menacent votre vaisseau.
+        <strong>Action Non-Stop 💥</strong> : Des vagues incessantes d'astéroïdes menacent votre vaisseau. Chaque seconde compte dans cette bataille épique pour la survie.
         <br><br>
-        <strong>Difficulté Croissante 🔥</strong> : Plus vous survivez, plus le jeu devient difficile.
+        <strong>Difficulté Croissante 🔥</strong> : Plus vous survivez, plus le jeu devient difficile. Testez vos limites et repoussez-les toujours plus loin.
         <br><br>
-        <strong>Défi du Score 🏆</strong> : Jusqu’où pouvez-vous aller ?
+        <strong>Défi du Score 🏆</strong> : Jusqu'où pouvez-vous aller ? Affrontez vos amis et battez les records dans cette quête interstellaire.
         <br><br>
         <strong>Contrôles 🕹️</strong> : Flèches (Mouvement), Espace (Tir), R (Recommencer)
       </p>
     </div>
   </div>
 
-  <!-- ===== IMAGES ===== -->
+  <!-- Images -->
   <div id="images" class="content-wrapper">
     <div class="images">
       <img src="image/capture1.png" alt="Capture du jeu 1">
@@ -160,13 +51,16 @@
     </div>
   </div>
 
-  <!-- ===== TELECHARGEMENT ===== -->
+  <!-- Téléchargement -->
   <div id="telecharger" class="content-wrapper">
-    <a href="#" class="action-button">Télécharger gratuitement</a>
+    <a href="#" class="action-button">
+      <span>⚡ Télécharger gratuitement ⚡</span>
+    </a>
   </div>
- <footer>
-  <p>Projet NSI – Première – Space Meteor – 2025</p>
-</footer>
+
+  <footer>
+    <p>Projet NSI – Première – Space Meteor – 2025</p>
+  </footer>
 
 </body>
 </html>

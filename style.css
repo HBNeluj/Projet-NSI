@@ -1,0 +1,506 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --neon-cyan: #00ffff;
+  --neon-purple: #9d4edd;
+  --neon-pink: #ff006e;
+  --dark-bg: #0a0a0f;
+  --glass-bg: rgba(15, 15, 25, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+  background-image: url("space.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Particules animées en arrière-plan */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(2px 2px at 20% 30%, rgba(0, 255, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(157, 78, 221, 0.3), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(255, 0, 110, 0.2), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(0, 255, 255, 0.2), transparent);
+  background-size: 200% 200%;
+  animation: particleMove 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes particleMove {
+  0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%, 0% 100%; }
+  50% { background-position: 100% 0%, 0% 100%, 50% 0%, 100% 0%; }
+}
+
+/* Barre de navigation futuriste */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 20px;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+  animation: scanLine 3s infinite;
+}
+
+@keyframes scanLine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.navbar a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 1.1em;
+  font-weight: 600;
+  font-family: 'Orbitron', sans-serif;
+  padding: 10px 20px;
+  border-radius: 8px;
+  position: relative;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  overflow: hidden;
+}
+
+.navbar a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.navbar a:hover::before {
+  left: 100%;
+}
+
+.navbar a:hover {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+  transform: translateY(-2px);
+}
+
+/* Contenu principal */
+.content-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  z-index: 1;
+}
+
+/* Titre principal avec effet néon */
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  background: linear-gradient(135deg, #00ffff 0%, #9d4edd 50%, #ff006e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  margin: 40px 0;
+  padding: 30px 50px;
+  position: relative;
+  animation: titleGlow 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.5));
+}
+
+/* Style spécifique pour le titre de la page principale */
+#accueil h1 {
+  margin-top: 100px;
+}
+
+#accueil h1::before {
+  content: '☄️ SPACE METEOR ☄️';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #00ffff 0%, #9d4edd 50%, #ff006e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: blur(15px);
+  opacity: 0.7;
+  z-index: -1;
+  animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% { filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.5)) drop-shadow(0 0 60px rgba(157, 78, 221, 0.3)); }
+  50% { filter: drop-shadow(0 0 50px rgba(0, 255, 255, 0.8)) drop-shadow(0 0 100px rgba(255, 0, 110, 0.4)); }
+}
+
+@keyframes titlePulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+/* Style pour les titres des pages secondaires */
+.content h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  z-index: 1;
+}
+
+/* Cards avec glassmorphism */
+.content {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 40px;
+  background: rgba(15, 15, 25, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 40px rgba(0, 255, 255, 0.1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Style spécifique pour les pages secondaires */
+body:not(#accueil) .content {
+  max-width: 1000px;
+  padding: 50px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.content::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.05), transparent);
+  animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.content:hover {
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 60px rgba(0, 255, 255, 0.3);
+  transform: translateY(-5px);
+}
+
+.content p {
+  font-size: 1.3em;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+  text-align: justify;
+  text-align-last: center;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 20px;
+}
+
+.content strong,
+p strong {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  font-weight: 700;
+}
+
+/* Bouton d'action futuriste */
+.action-button {
+  display: inline-block;
+  padding: 20px 50px;
+  font-size: 1.4em;
+  font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(157, 78, 221, 0.2));
+  border: 2px solid var(--neon-cyan);
+  border-radius: 50px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 30px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.3),
+    inset 0 0 20px rgba(0, 255, 255, 0.1);
+  z-index: 1;
+}
+
+.action-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(0, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.action-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.action-button:hover {
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: 
+    0 0 40px rgba(0, 255, 255, 0.6),
+    inset 0 0 30px rgba(0, 255, 255, 0.2);
+  transform: scale(1.05) translateY(-3px);
+}
+
+.action-button span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section images avec effet hover */
+.images {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 60px 20px;
+  position: relative;
+}
+
+.images img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 15px;
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(0, 255, 255, 0.2);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.images img::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.images img:hover {
+  transform: scale(1.05) translateY(-10px);
+  border-color: var(--neon-cyan);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 50px rgba(0, 255, 255, 0.5);
+}
+
+/* Footer futuriste */
+footer {
+  background: rgba(10, 10, 15, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(0, 255, 255, 0.2);
+  padding: 30px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9em;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* Cagnotte (page soutien) */
+.cagnotte {
+  margin: 40px 0;
+  font-size: 1.5em;
+  font-family: 'Orbitron', sans-serif;
+  padding: 30px;
+  background: rgba(0, 255, 255, 0.1);
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  border-radius: 15px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 255, 0.2),
+    inset 0 0 20px rgba(0, 255, 255, 0.05);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    box-shadow: 
+      0 0 30px rgba(0, 255, 255, 0.2),
+      inset 0 0 20px rgba(0, 255, 255, 0.05);
+  }
+  50% { 
+    box-shadow: 
+      0 0 50px rgba(0, 255, 255, 0.4),
+      inset 0 0 30px rgba(0, 255, 255, 0.1);
+  }
+}
+
+.cagnotte strong {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+  font-weight: 700;
+}
+
+/* Animations d'apparition */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-wrapper > * {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.content-wrapper > *:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.content-wrapper > *:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 10px;
+  }
+
+  .navbar a {
+    font-size: 0.9em;
+    padding: 8px 12px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    padding: 20px 30px;
+    letter-spacing: 2px;
+  }
+
+  #accueil h1 {
+    padding-top: 100px;
+  }
+
+  .content {
+    padding: 25px;
+    margin: 20px;
+  }
+
+  body:not(#accueil) .content {
+    margin: 100px 20px 40px;
+    padding: 30px;
+  }
+
+  .content p {
+    font-size: 1.1em;
+  }
+
+  .action-button {
+    padding: 15px 30px;
+    font-size: 1.1em;
+  }
+
+  .images {
+    gap: 20px;
+    padding: 40px 20px;
+  }
+
+  .images img {
+    max-width: 100%;
+  }
+
+  .cagnotte {
+    font-size: 1.2em;
+    padding: 20px;
+  }
+}
